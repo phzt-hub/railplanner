@@ -2,7 +2,7 @@
 
 **Pick points on your world map. Get a railway.**
 
-Rail Planner lives inside Xaero's World Map. Click a handful of points and it fits a real alignment through them — tangent, circular curve, tangent — then snaps that curve onto blocks, so what you see is what you can lay. Along the way it answers the questions a railway builder actually has: how long is it, how steep does it get, how much of it is tunnel or bridge, how many rails and powered rails to buy, and how long a cart takes to run it.
+Rail Planner lives inside Xaero's World Map. Click a handful of points and it fits a real alignment through them — tangent, transition curve, circular arc, transition curve, tangent — then snaps that curve onto blocks, so what you see is what you can lay. Along the way it answers the questions a railway builder actually has: how long is it, how steep does it get, how much of it is tunnel or bridge, how many rails and powered rails to buy, and how long a cart takes to run it.
 
 When you close the map the line does not vanish. It stands in the 3D world next to your rails — design level, terrain, and the pillars between them — showing exactly what to dig out and what to build up.
 
@@ -18,7 +18,7 @@ Your time is yours to waste. But this thing can genuinely turn a weekend into a 
 
 ## What it actually does
 
-**Alignment geometry, not a polyline.** Every corner is filleted into tangent–arc–tangent with one shared radius (default 24 blocks, adjustable 4–200). `R` scales it by 1.25, `Shift+R` by 0.8. Where two points sit too close for the arc to fit, the radius is quietly reduced, and the panel reports the smallest radius you actually ended up with — so you never look at a curve the geometry had to cheat on.
+**Alignment geometry, not a polyline.** Every corner is filleted into tangent–clothoid–arc–clothoid–tangent with one shared radius (default 24 blocks, adjustable 4–200). `R` scales it by 1.25, `Shift+R` by 0.8. Where two points sit too close for the arc to fit, the radius is quietly reduced, and the panel reports the smallest radius you actually ended up with — so you never look at a curve the geometry had to cheat on.
 
 **A vertical profile pinned to your points.** Every point carries X / Z / Y: Y defaults to the top block of its column, and X / Z can be typed in by hand to drop the point on an exact column. Double-click a vertex to edit all three. Between points the profile runs at your design gradient (default 8%, 1–30%, set with `[` and `]`), and stays pinned to the Y values you chose. If two points are too far apart in height for your gradient, that span is drawn straight and the grade turns red — the program telling you to move a point or change a Y, not a bug.
 
@@ -52,7 +52,7 @@ The gallery walks through the whole loop: picking points on the map with the pan
 
 1. Install Fabric Loader for Minecraft 26.3 and put Fabric API in `mods/`.
 2. Put Xaero's World Map 1.47.x in `mods/`.
-3. Put `railplanner-0.9.0.jar` in `mods/`.
+3. Put `railplanner-0.10.0.jar` in `mods/`.
 4. Start the game, enter a world, press `B`.
 
 For a server, copy the same jar into the server's `mods/` and restart. Nothing to configure. Players without Rail Planner can still join; only the sync stops being available to them.
@@ -91,7 +91,7 @@ All of them are remappable in Options → Controls → Key Binds → Rail Planne
 
 - Only areas Xaero has already mapped. Unexplored cells are counted as **unknown**, and auto-route prices them as a guess.
 - Written against Xaero's internal classes for World Map **1.47.2**; the jar is pinned to 1.47.x. A Xaero update that renames those classes needs a matching Rail Planner update.
-- **Single-radius arcs only** — no easements or transition curves. The vertical profile is a gradient cut between pinned points, **no vertical curves**, so a change of gradient is a hard corner.
+- **One shared radius, but every corner gets easements.** Since 0.10.0 both ends of a corner are clothoid transition curves (the panel reports `Ls` and `A = √(R·Ls)`); they are on by default and can be switched off per line with the `easement` config key or the button on the panel. The radius is still shared by the whole line — tight inner-city geometry means lowering the global radius, not tightening one corner. The vertical profile is still a gradient cut between pinned points, **no vertical curves**, so a change of gradient is a hard corner.
 - One route is edited at a time; others are displayed but not editable until you pick them.
 - The radius is shared by the whole line; it cannot be set per corner.
 - Sync compares content: if both sides added a point to the same line, that is a conflict and you pick a side. No per-point merge.
@@ -147,7 +147,7 @@ Rail Planner 挂在 Xaero's World Map 里。你点几个点，它把这些点拟
 
 ## 安装
 
-**客户端**：Minecraft 26.3 + Fabric Loader 0.19.5+ + Java 25，`mods/` 里放 Fabric API、Xaero's World Map 1.47.x 和 `railplanner-0.9.0.jar`，进世界按 `B`。Mod Menu 可选，不装就按 `U` 开设置页。
+**客户端**：Minecraft 26.3 + Fabric Loader 0.19.5+ + Java 25，`mods/` 里放 Fabric API、Xaero's World Map 1.47.x 和 `railplanner-0.10.0.jar`，进世界按 `B`。Mod Menu 可选，不装就按 `U` 开设置页。
 
 **服务端（可选）**：同一个 jar 丢进服务端 `mods/`，不用改配置。服务端只要 Fabric API，不需要 Xaero，也不需要客户端模组；没装的玩家照样能进服，只是没有同步。
 
