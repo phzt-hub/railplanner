@@ -40,7 +40,7 @@ Technically it reads **the height data Xaero's World Map has already stored**: i
 
 1. Minecraft **26.3** + **Fabric Loader 0.19.5** (Java 25 runtime)
 2. The client must have **Fabric API** and **Xaero's World Map ≥ 1.47**
-3. Drop `railplanner-0.9.0.jar` into the client's `mods/`; Mod Menu is optional (it works without it — press `U` for settings)
+3. Drop `railplanner-0.10.0.jar` into the client's `mods/`; Mod Menu is optional (it works without it — press `U` for settings)
 4. **The server side is optional**: drop the same jar into the server's `mods/`, no config changes. With it installed, data is stored per UUID on the server and comes back automatically when you change machines; without it, it is purely local, exactly like 0.5.0. The server **does not need Xaero** and needs no client mods either
 
 ### Use
@@ -669,7 +669,7 @@ Press `H` to collapse it. Since 0.3.0 the draw order was moved after Xaero, so t
 ./tools/make-icon.py       # only when changing the icon: regenerates assets/railplanner/icon.png (128x128, needs Pillow + numpy)
 ```
 
-Output: `build/libs/railplanner-0.9.0.jar`.
+Output: `build/libs/railplanner-0.10.0.jar`.
 
 ### Self-checks and debugging
 
@@ -971,9 +971,9 @@ tools/deploy-live.sh --no-wait            # only care about the pull, do not wai
 All the script does is write one JSON line into that file (e.g. {"channel": "debug", "countdown": 60}); the plugin sees it within 2 seconds and deletes it before acting, so the same request is never executed twice. The outcome lands in railplanner_deploy.result:
 
 ```json
-{"ok": true, "status": "updated", "message": "已更新到 0.9.1",
- "jar": "railplanner-0.9.1-debug-202611161919.jar",
- "previous": "railplanner-0.9.1-debug-202611161907.jar",
+{"ok": true, "status": "updated", "message": "已更新到 0.10.0",
+ "jar": "railplanner-0.10.0-debug-202611190930.jar",
+ "previous": "railplanner-0.10.0-debug-202611190915.jar",
  "countdown": 60, "restarting": true}
 ```
 
